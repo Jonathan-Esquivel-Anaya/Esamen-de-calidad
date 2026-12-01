@@ -1,0 +1,355 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Práctica Calidad en el Software</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: una columna central tipo hoja de examen; selector de cuestionarios arriba, pregunta una por una, resultados al final. */
+:root{
+  --bg:#f3f5f9; --surface:#ffffff; --fg:#142033; --muted:#5b677a; --line:#d8dee9;
+  --accent:#12376b; --accent-fg:#ffffff; --gold:#b7791f; --gold-soft:#fbf1dc;
+  --ok:#17794a; --ok-soft:#dff3e8; --bad:#b4282f; --bad-soft:#fbe3e4;
+  --font-display:'Space Grotesk',system-ui,sans-serif; --font-body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1522; --surface:#172133; --fg:#e8edf6; --muted:#9aa7bd; --line:#2a3750;
+  --accent:#8fb5f2; --accent-fg:#0e1522; --gold:#e3b04b; --gold-soft:#2c2411;
+  --ok:#5dd39e; --ok-soft:#12301f; --bad:#ff8a8f; --bad-soft:#3a1618; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0e1522; --surface:#172133; --fg:#e8edf6; --muted:#9aa7bd; --line:#2a3750;
+  --accent:#8fb5f2; --accent-fg:#0e1522; --gold:#e3b04b; --gold-soft:#2c2411;
+  --ok:#5dd39e; --ok-soft:#12301f; --bad:#ff8a8f; --bad-soft:#3a1618; color-scheme:dark;}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55;
+  padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:-.01em}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 8px}
+.lead{color:var(--muted);margin:10px 0 0;max-width:60ch}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:24px}
+.set{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.set[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;margin-top:2px;font-size:14px;line-height:1;color:var(--accent-fg)}
+.set[aria-pressed="true"] .box{background:var(--accent);border-color:var(--accent)}
+.set b{display:block;font-family:var(--font-display);font-size:1rem}
+.set small{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
+.tag{display:inline-block;margin-top:6px;font-size:.72rem;background:var(--gold-soft);color:var(--gold);padding:2px 8px;border-radius:99px;font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:20px}
+.check{display:flex;gap:8px;align-items:center;font-size:.95rem}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+.link{background:none;border:0;color:var(--accent);text-decoration:underline;padding:4px;font-size:.9rem}
+.btn{background:var(--accent);color:var(--accent-fg);border:0;border-radius:10px;padding:12px 22px;font-weight:600;font-family:var(--font-display)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.prog{height:6px;background:var(--line);border-radius:99px;margin:10px 0 22px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.src{font-size:.78rem;color:var(--gold);font-weight:600;letter-spacing:.04em}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,4vw,28px)}
+.q h2{font-size:clamp(1.1rem,3.4vw,1.35rem);margin:6px 0 18px}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{display:flex;gap:12px;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .l{flex:none;width:26px;height:26px;border-radius:50%;background:var(--surface);border:1.5px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700;font-family:var(--font-display)}
+.opt span:last-child{min-width:0;overflow-wrap:anywhere}
+.opt.ok{background:var(--ok-soft);border-color:var(--ok)}
+.opt.ok .l{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.opt.bad{background:var(--bad-soft);border-color:var(--bad)}
+.opt.bad .l{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--gold-soft);font-size:.95rem}
+.fb strong{display:block;margin-bottom:2px}
+.next{margin-top:18px;display:flex;justify-content:flex-end}
+.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.score .n{font-family:var(--font-display);font-size:clamp(3rem,12vw,4.5rem);font-weight:700;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
+.break{margin:22px 0;display:grid;gap:8px}
+.br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;font-size:.92rem}
+.br i{grid-column:1/-1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.br i b{display:block;height:100%;background:var(--ok)}
+.miss{margin-top:26px;display:grid;gap:12px}
+.miss article{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.miss p{margin:4px 0}
+.miss .yours{color:var(--bad)}.miss .right{color:var(--ok)}
+[hidden]{display:none!important}
+</style>
+
+<main>
+  <section id="home">
+    <p class="eyebrow">FIME UANL · Calidad en el Software</p>
+    <h1>Práctica para el examen</h1>
+    <p class="lead">87 preguntas de los 6 cuestionarios de las brigadas 1 y 2. Elige qué cuestionarios quieres repasar, contesta y ve al instante si acertaste.</p>
+    <div class="sets" id="sets"></div>
+    <div class="bar">
+      <label class="check"><input type="checkbox" id="shuffle" checked> Orden aleatorio</label>
+      <div class="row">
+        <button class="link" id="all">Todos</button>
+        <button class="link" id="none">Ninguno</button>
+      </div>
+    </div>
+    <div class="bar">
+      <span id="count" class="lead" style="margin:0"></span>
+      <button class="btn" id="start">Empezar</button>
+    </div>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="top"><span id="pos"></span><span id="live"></span></div>
+    <div class="prog"><i id="pbar"></i></div>
+    <div class="q">
+      <div class="src" id="qsrc"></div>
+      <h2 id="qtext"></h2>
+      <ul class="opts" id="opts"></ul>
+      <div class="fb" id="fb" hidden></div>
+      <div class="next"><button class="btn" id="next" hidden>Siguiente</button></div>
+    </div>
+    <div class="bar"><button class="link" id="quit">Salir al inicio</button></div>
+  </section>
+
+  <section id="done" hidden>
+    <p class="eyebrow">Resultado</p>
+    <h1 id="verdict"></h1>
+    <div class="score"><span class="n" id="pct"></span><span class="lead" id="raw" style="margin:0"></span></div>
+    <div class="break" id="break"></div>
+    <div class="row">
+      <button class="btn" id="retry" hidden>Repetir las falladas</button>
+      <button class="btn ghost" id="again">Volver al inicio</button>
+    </div>
+    <div class="miss" id="miss"></div>
+  </section>
+</main>
+
+<script>
+const SETS = [
+ {id:"b2e4",name:"Calsoft: herramientas básicas de calidad",sub:"Brigada 1 · Equipo 1",inferred:true},
+ {id:"b1e1",name:"Fundamentos de SQA",sub:"Brigada 1 · Equipo 2",inferred:true},
+ {id:"b1e3",name:"SQA, fiabilidad y auditorías",sub:"Brigada 1 · Equipo 3"},
+ {id:"b2e1",name:"Características ISO/IEC 9126",sub:"Brigada 2 · Equipo 1"},
+ {id:"b2e2",name:"Ciclo de vida del software (SDLC)",sub:"Brigada 2 · Equipo 2",inferred:true},
+ {id:"b2e3",name:"Pruebas y herramientas de SQA",sub:"Brigada 2 · Equipo 3"}
+];
+// [set, pregunta, [opciones], índice correcto, explicación opcional]
+const Q = [
+// ---- B1 E1
+["b1e1","¿Qué significa SQA?",["Software Quality Assurance","System Quality Analysis","Software Quick Access","System Quality Administration"],0],
+["b1e1","¿Cuál es el objetivo principal de SQA?",["Aumentar las ventas","Prevenir errores durante el desarrollo","Reducir el personal","Diseñar interfaces"],1],
+["b1e1","¿En qué se enfoca principalmente SQA?",["Detectar errores al final","Mejorar los procesos de desarrollo","Crear bases de datos","Diseñar aplicaciones móviles"],1],
+["b1e1","¿Qué significa QC?",["Quality Control","Quick Code","Quality Computing","Code Quality"],0],
+["b1e1","¿Cuál es la diferencia entre SQA y QC?",["Ambos realizan lo mismo","SQA previene y QC detecta errores","QC diseña y SQA programa","SQA solo realiza pruebas"],1],
+["b1e1","¿Qué significa el ciclo PHVA?",["Programar, Hacer, Validar, Analizar","Planificar, Hacer, Verificar, Actuar","Preparar, Revisar, Verificar, Aplicar","Planificar, Habilitar, Validar, Automatizar"],1],
+["b1e1","¿Cuál es uno de los propósitos de SQA?",["Evitar la documentación","Garantizar el cumplimiento de requisitos","Eliminar las revisiones","Acelerar entregas sin evaluaciones"],1],
+["b1e1","¿En qué etapas del desarrollo participa SQA?",["Solamente en pruebas","Únicamente en mantenimiento","Durante todo el ciclo de vida","Solo al finalizar el proyecto"],2],
+["b1e1","¿Qué permite aplicar SQA desde las primeras etapas?",["Aumentar los costos","Reducir riesgos y costos de corrección","Eliminar los requerimientos","Evitar el mantenimiento"],1],
+["b1e1","¿Qué se realiza durante la planificación de un proyecto?",["Se establecen estándares y criterios de calidad","Se eliminan los requisitos","Se publican los resultados","Se reemplaza al equipo de desarrollo"],0],
+["b1e1","¿Qué elementos se revisan durante el análisis y diseño?",["Ventas y presupuestos","Requerimientos, arquitectura y modelos","Publicidad y marketing","Usuarios y proveedores"],1],
+["b1e1","¿Qué busca la revisión de artefactos?",["Revisar código, documentación y pruebas","Eliminar los manuales","Cambiar los usuarios","Reducir las funcionalidades"],0],
+["b1e1","¿Qué es el SQAP?",["Sistema de calidad automatizado","Plan de aseguramiento de calidad","Programa de análisis de software","Protocolo de seguridad"],1],
+["b1e1","¿Qué métricas monitorea el equipo SQA?",["Ventas y ganancias","Densidad de defectos y tasa de resolución","Número de empleados","Tiempo de publicidad"],1],
+["b1e1","¿Por qué el equipo SQA necesita independencia?",["Para evitar conflictos de interés","Para controlar las ventas","Para modificar los presupuestos","Para evitar trabajar con desarrolladores"],0],
+// ---- B1 E3
+["b1e3","En el desarrollo de software, ¿cuál es el rol principal del equipo de SQA frente a los desarrolladores?",["Revisar los productos de trabajo y verificar que cumplan requisitos.","Asignar directamente las tareas diarias de programación y desarrollo técnico.","Supervisar el presupuesto financiero total y estimar costos de producción.","Diseñar todas las interfaces gráficas y escribir las bases de datos."],0],
+["b1e3","La capacidad que posee un programa o componente para utilizarse en diferentes proyectos se denomina:",["Mantenibilidad","Portabilidad","Reusabilidad","Escalabilidad"],2],
+["b1e3","Si un sistema posee un tiempo medio hasta el fallo (MTTF) y de reparación (MTTR), ¿cómo se calcula el MTBF?",["Restando el tiempo de reparación al tiempo medio sin fallas.","Multiplicando la tasa de fallas por el tiempo de ejecución.","Dividiendo el tiempo total de operación entre los errores detectados.","Sumando el tiempo medio hasta el fallo con el de reparación."],3],
+["b1e3","¿Por qué se afirma que el Aseguramiento de la Calidad (SQA) posee un enfoque preventivo?",["Porque corrige los errores únicamente cuando el software está publicado.","Porque diseña actividades e intervenciones tempranas para evitar posibles fallas.","Porque reemplaza la fase de pruebas manuales por revisiones finales.","Porque programa automáticamente las actualizaciones de código en la producción."],1],
+["b1e3","En el control de calidad, ¿cuál es la característica principal de las inspecciones de código?",["Actúan de manera estática revisando el código antes de ejecutarlo.","Ejecutan el programa en servidores reales para evaluar su velocidad.","Generan casos de prueba automáticos mediante algoritmos de prueba rápida.","Miden el consumo exacto de memoria RAM durante la compilación."],0],
+["b1e3","De acuerdo con SQA, ¿por qué las métricas constituyen medidas indirectas de la calidad?",["Porque requieren instalar sensores de hardware en los servidores locales.","Porque los desarrolladores ocultan los datos reales de los defectos.","Porque varían de acuerdo con el costo monetario del proyecto.","Porque la calidad no se mide directamente por su naturaleza subjetiva."],3],
+["b1e3","¿Por qué la fiabilidad del software no se considera una propiedad absoluta del programa?",["Porque cambia cada vez que el equipo modifica el código.","Porque depende únicamente del salario asignado a los programadores principales.","Porque depende del entorno operativo, uso y tiempo de observación.","Porque se pierde completamente al reiniciar los servidores de almacenamiento."],2],
+["b1e3","¿Cómo influyen los lenguajes de cuarta generación (4GL) en la fiabilidad del código?",["Eliminan por completo cualquier posibilidad de cometer errores de lógica.","Reducen el código manual, aunque el generado puede contener fallos.","Reemplazan la necesidad de realizar auditorías de calidad de procesos.","Incrementan el número de líneas escritas manualmente por los programadores."],1],
+["b1e3","¿Cuál es el propósito fundamental del uso de métodos de desarrollo formales?",["Acelerar la entrega comercial reduciendo el tiempo de diseño previo.","Generar interfaces de usuario atractivas sin escribir líneas de código.","Automatizar las pruebas funcionales directamente sobre la base de datos.","Demostrar matemáticamente que un programa cumple estrictamente con su especificación."],3],
+["b1e3","¿En qué tipo de aplicaciones se justifica la implementación de métodos formales?",["En sistemas críticos donde los fallos causen catástrofes o muertes.","En juegos móviles casuales destinados a un gran público masivo.","En blogs corporativos creados únicamente para difundir información general.","En tiendas virtuales pequeñas orientadas al comercio de productos artesanales."],0],
+["b1e3","¿Qué habilidad del personal de SQA permite identificar fallas, evaluar riesgos y proponer soluciones para mejorar la calidad del software?",["Organización.","Comunicación y trabajo en equipo.","Capacidad de análisis.","Responsabilidad."],2],
+["b1e3","¿Cuál es la premisa central que distingue a la Reingeniería de Procesos (BPR)?",["Reparar paulatinamente los errores existentes sin alterar la estructura básica.","Rediseñar radicalmente los procesos desde cero para lograr mejoras drásticas.","Automatizar exactamente los mismos flujos de trabajo tradicionales ya obsoletos.","Reducir el personal operativo para disminuir costos de manera inmediata."],1],
+["b1e3","En la Reingeniería de Procesos, ¿qué papel juegan las Tecnologías de la Información?",["Habilitan la creación de procesos totalmente nuevos que eran imposibles.","Sirven únicamente para mecanizar tareas manuales de muy baja importancia.","Reemplazan por completo la necesidad de contar con líderes organizacionales.","Incrementan los costos administrativos sin generar ningún beneficio tangible real."],0],
+["b1e3","¿Cuál es el objetivo principal al realizar auditorías de calidad PPQA?",["Sancionar económicamente a los desarrolladores que cometan errores graves técnicos.","Reemplazar las reuniones de planificación por frecuentes evaluaciones escritas semanales.","Diseñar la arquitectura técnica de la base de datos principal.","Verificar que el equipo cumpla los procedimientos y estándares establecidos."],3],
+["b1e3","En las auditorías PPQA, ¿cómo se diferencia la evaluación del proceso de la del producto?",["El proceso evalúa los costos; el producto revisa las ventas.","El proceso mide líneas de código; el producto evalúa sueldos.","El proceso revisa estándares procedimentales; el producto evalúa requisitos cualitativos.","El proceso inspecciona hardware; el producto verifica el diseño gráfico."],2],
+// ---- B2 E1
+["b2e1","¿Cuáles son las seis características principales de la calidad del software según la norma ISO/IEC 9126?",["Funcionalidad, confiabilidad, usabilidad, eficiencia, mantenibilidad y portabilidad","Seguridad, escalabilidad, disponibilidad, rendimiento, compatibilidad y portabilidad","Correctitud, robustez, facilidad de uso, eficiencia, mantenibilidad y adaptabilidad","Funcionalidad, estabilidad, rendimiento, seguridad, usabilidad y portabilidad"],0],
+["b2e1","¿Qué describe la Funcionalidad del software?",["Capacidad de realizar las funciones para las que fue diseñado, cumpliendo con los requisitos del usuario","Facilidad con la que los usuarios pueden aprender, usar y comprender el software","Capacidad de funcionar en diferentes entornos, plataformas o dispositivos","Facilidad para modificar, corregir o mejorar el software sin afectar su funcionamiento"],0],
+["b2e1","¿Qué describe la Confiabilidad del software?",["Facilidad para aprender y operar el sistema","Capacidad de mantener su funcionamiento correcto y continuo, incluso ante fallas o errores","Uso eficiente de los recursos del sistema como tiempo y memoria","Capacidad de adaptarse a distintas plataformas"],1],
+["b2e1","¿Qué describe la Usabilidad del software?",["Capacidad de mantener su funcionamiento ante errores","Facilidad para modificar y corregir el software","Facilidad con la que los usuarios pueden aprender, usar y comprender el software","Capacidad de utilizar eficientemente los recursos del sistema"],2],
+["b2e1","¿Qué describe la Eficiencia del software?",["Capacidad de utilizar de manera eficiente los recursos del sistema (tiempo, memoria, etc.)","Facilidad para modificar el software sin afectar su funcionalidad","Capacidad de funcionar en diferentes dispositivos","Etapas que abarcan desde la planeación hasta el mantenimiento"],0],
+["b2e1","¿Qué describe la Mantenibilidad del software?",["Facilidad para modificar, corregir o mejorar el software sin afectar su funcionalidad","Capacidad de funcionar en diferentes plataformas","Facilidad con la que los usuarios aprenden a usar el software","Proceso que determina si el software cumple los requisitos de calidad"],0],
+["b2e1","¿Qué describe la Portabilidad del software?",["Capacidad de mantener su funcionamiento ante fallas","Capacidad de funcionar en diferentes entornos, plataformas o dispositivos","Datos que permiten medir y analizar la calidad del software","Facilidad para modificar el software"],1],
+["b2e1","¿Cuál métrica se utiliza para medir la eficiencia del software?",["Tiempo de respuesta","Número de errores","Satisfacción del usuario","Disponibilidad del sistema"],0],
+["b2e1","¿Qué aspecto evalúa principalmente la calidad en uso?",["El funcionamiento interno del software","La satisfacción del usuario al utilizar el sistema","La corrección de errores en el código","La facilidad de mantenimiento"],1],
+["b2e1","¿Cuál de los siguientes NO es un tipo de falla?",["Falla interna","Falla externa","Falla de diseño","Ninguna de las anteriores es correcta"],2],
+// ---- B2 E2
+["b2e2","¿Cómo se conoce en inglés el ciclo de vida del desarrollo de software (SDLC)?",["Software Thinking Life Cycle","Software Development Life Cycle","Software Development Large Cycle","Software Development Life Computer"],1],
+["b2e2","El ciclo de vida del software se compone de seis fases.",["Verdadero","Falso"],0],
+["b2e2","¿Cuál es el propósito principal del ciclo de vida del desarrollo de software (SDLC), según la metodología planteada?",["Validar el desarrollo del software y garantizar que cumpla con los requisitos.","Generar exclusivamente la documentación comercial y el plan de ventas.","Monitorear únicamente el rendimiento de los servidores y el hardware.","Sustituir la fase de programación mediante la automatización directa."],0],
+["b2e2","Durante la fase de planificación del SDLC, ¿cuál es la responsabilidad del equipo de desarrollo?",["Ejecutar pruebas de regresión en un entorno de producción real.","Definir los objetivos, requisitos, recursos, plazos y presupuestos.","Escribir el código fuente del sistema.","Migrar las bases de datos definitivas al entorno de los usuarios finales."],1],
+["b2e2","¿Qué elemento clave se incluye en la fase de planificación para prevenir contratiempos durante la ejecución del proyecto?",["La elaboración del reporte final de cierre del proyecto de software.","La corrección directa de los bugs detectados por los usuarios.","El diseño detallado de la interfaz gráfica y los colores de la marca.","La identificación de los posibles riesgos y la selección de una metodología."],3],
+["b2e2","¿En qué consiste primordialmente la fase de análisis dentro del ciclo de vida del software?",["Instalar y configurar el hardware de los servidores de producción.","Identificar y recabar lo que necesita el software, estableciendo sus requisitos.","Realizar mantenimientos correctivos sobre versiones antiguas.","Compilar el código fuente."],1],
+["b2e2","¿Cuál es la secuencia lógica de pasos que conforma el proceso de la fase de análisis?",["Definir presupuesto – Programar – Probar – Documentar – Archivar.","Recopilar – Identificar – Definir – Analizar – Documentar.","Recopilar – Programar – Probar – Corregir – Desplegar.","Recopilar – Identificar – Definir – Programar – Documentar."],1],
+["b2e2","¿Qué caracteriza formalmente a la fase de desarrollo en el SDLC?",["Es el momento exclusivo para desplegar el software.","Convierte los requisitos en un sistema funcional mediante la programación.","Consiste en la recolección final de los requerimientos del software.","Es posterior a la programación y se dedica a la evaluación de errores y al mantenimiento."],1],
+["b2e2","Además de la programación de funciones, ¿qué aspecto organizativo se destaca dentro de la fase de desarrollo?",["La eliminación total de cualquier tipo de modificación al diseño original.","La firma de los acuerdos de nivel de servicio (SLA) definitivos.","La entrega del manual de usuario definitivo al cliente.","El trabajo en equipo, la gestión de cambios constantes y la capacitación."],3],
+["b2e2","¿Cuál es el objetivo primordial de la fase de pruebas (testing) en el SDLC?",["Reescribir por completo la arquitectura del sistema desde cero.","Sustituir la fase de análisis omitiendo la documentación de requerimientos.","Garantizar que el software cumpla con todas las especificaciones necesarias.","Realizar el cobro final del producto al cliente."],2],
+["b2e2","¿Por qué es significativamente más ventajoso detectar un bug en etapas tempranas que en la etapa de producción?",["Porque corregirlo en producción puede ser más costoso y tardado.","Porque el desarrollo impide que la empresa retome la fase de planificación.","Porque los errores en producción no se pueden corregir.","Porque los fallos en etapas tempranas validan la necesidad de desplegar el software."],0],
+["b2e2","¿Cuál es la secuencia de estados correcta que describe el ciclo de vida de un defecto?",["Cerrado – Nuevo – Corregido – Asignado – Cerrado – Retest – Verificado.","Test – Retest – Abierto – Corregido – Cerrado – Verificado.","Nuevo – Asignado – Abierto – Corregido – Retest – Verificado – Cerrado.","Commit – Corregido – Cerrado – Asignado – Abierto – Retest – Verificado."],2],
+["b2e2","¿Qué define principalmente a la fase de implementación en el SDLC?",["Escribir las líneas de código base de las interfaces del programa.","Poner en funcionamiento el sistema desarrollado, instalando el software y el hardware necesarios.","Diseñar prototipos conceptuales antes de analizar los requisitos.","Definir la metodología y los recursos."],1],
+["b2e2","¿Cuáles son las actividades que se llevan a cabo en la fase de mantenimiento?",["Corregir fallas, brindar soporte y realizar actualizaciones.","Seleccionar la metodología de trabajo del equipo.","Escribir los requerimientos iniciales del proyecto.","Verificar las user stories con el documento BRD y Gherkin."],0],
+["b2e2","El propósito de la fase de mantenimiento es mantener el sistema en buenas condiciones, corregir problemas y asegurar que continúe funcionando de acuerdo con las necesidades de los usuarios.",["Verdadero","Falso"],0],
+// ---- B2 E3
+["b2e3","¿En qué consisten las pruebas de validación?",["Probar el sistema con miles de usuarios al mismo tiempo.","Introducir datos que el tester sabe que son erróneos para comprobar que la aplicación los detecta y los rechaza.","Comparar los resultados de la aplicación con los de otra aplicación."],1,"Por ejemplo, letras en un campo de edad o un correo sin @. Las otras dos opciones describen la prueba de esfuerzo y la comparación de datos."],
+["b2e3","¿Qué se necesita para aplicar la técnica de comparación de datos?",["Una aplicación creada previamente y los mismos parámetros de entrada en ambas aplicaciones.","Usuarios que nunca hayan visto el software.","Un cuestionario con los atributos de calidad del entregable."],0,"Se contrastan los resultados con los de otra aplicación previa, usando los mismos parámetros en las dos. Solo así la comparación es válida."],
+["b2e3","¿Cuál es el objetivo de la prueba de esfuerzo (stress testing)?",["Verificar que los mensajes de error sean claros para el usuario.","Descubrir qué partes de la interfaz confunden a un usuario nuevo.","Comprobar si el software trabaja con altos niveles de carga al usarlo de la manera más ruda posible durante un periodo de tiempo."],2,"Busca el punto de quiebre del sistema. Los mensajes de error se revisan en validación y la interfaz en pruebas de uso."],
+["b2e3","¿Quiénes deben participar en las pruebas de uso?",["Usuarios que no estén familiarizados con el software.","Los programadores que desarrollaron el sistema.","Únicamente el gerente del proyecto."],0,"Los usuarios nuevos descubren dificultades que el equipo ya no ve porque conoce el sistema de memoria."],
+["b2e3","¿Qué son, en general, las herramientas de SQA?",["Programas que sirven únicamente para escribir código.","Herramientas de prueba que ejecutan una aplicación a través de una serie de pruebas para medir su rendimiento y producir números y estadísticas.","Software que reemplaza al responsable de SQA."],1,"También entregan al responsable información sobre procesos, procedimientos y recursos, pero no lo reemplazan."],
+["b2e3","¿Cómo se define un template dentro de las herramientas de SQA?",["Un cuestionario que apoya una tarea en particular.","Una pauta que se considera al ejecutar una tarea.","Un formulario cuyos tópicos están definidos, desarrollados y/o ejemplificados, como los procesos, procedimientos, planes e informes."],2,"El cuestionario corresponde al checklist y la pauta a la guía."],
+["b2e3","Un cuestionario sobre los atributos de calidad que debe satisfacer un entregable es un ejemplo de:",["Checklist.","Template.","Guía."],0,"Un checklist apoya una tarea en particular, evita omitir puntos y hace las revisiones uniformes."],
+["b2e3","¿Dónde se ubican las guías de SQA?",["En un documento aparte, sin relación con los procesos.","Al interior de los templates que definen procesos, procedimientos y planes.","Solo dentro de las herramientas de prueba de carga."],1,"Así, quien completa el template sabe cómo hacerlo."],
+["b2e3","¿Cuál de estos es un ejemplo de prueba de validación?",["Escribir letras en un campo de edad y verificar que el sistema lo rechace.","Simular 5,000 usuarios conectados durante una oferta.","Pedir a un usuario nuevo que compre un producto y observar dónde se detiene."],0,"Simular miles de usuarios es prueba de esfuerzo y observar a un usuario nuevo es prueba de uso."],
+["b2e3","Un sistema nuevo de nómina se prueba con los datos de la nómina anterior para ver si los totales coinciden. ¿Qué técnica se está usando?",["Prueba de esfuerzo.","Comparación de datos.","Pruebas de uso."],1,"Se introducen los mismos parámetros en la aplicación nueva y en la previa, y los resultados deben coincidir de forma exacta."],
+["b2e3","Una tienda en línea espera 500 usuarios, pero se prueba con 5,000 al mismo tiempo. ¿Qué tipo de prueba es?",["Prueba de validación.","Pruebas de uso.","Prueba de esfuerzo."],2,"Lleva el sistema más allá de la carga esperada para ver cómo responde, cuándo se ralentiza y si se recupera."],
+["b2e3","¿Cuál es el principal beneficio de las pruebas de uso?",["Obtener retroalimentación sobre las dificultades de los usuarios, lo que permite mejorar la interfaz.","Saber cuántos usuarios soporta el servidor al mismo tiempo.","Comprobar que los cálculos coinciden con los de otra aplicación."],0,"La capacidad del servidor se mide con la prueba de esfuerzo y los cálculos con la comparación de datos."],
+["b2e3","¿Qué información entregan las herramientas al responsable de SQA?",["Únicamente el código fuente del programa.","Información sobre los procesos, procedimientos, actividades, tareas, herramientas y recursos necesarios para las prácticas de SQA.","Solo la lista de usuarios que probaron el software."],1,"Esa información llega en forma de templates, checklists y guías."],
+["b2e3","Para implantar el proceso de revisiones, ¿qué debe tener a su disposición el responsable de SQA, al menos?",["Un conjunto de datos erróneos para pruebas de validación.","Los resultados de una prueba de esfuerzo.","La definición de un proceso de revisión y los formularios asociados."],2],
+["b2e3","¿Cuál es la diferencia entre un checklist y una guía?",["El checklist es una pauta para ejecutar una tarea y la guía es un cuestionario de verificación.","El checklist es un cuestionario que apoya una tarea y la guía es una pauta a considerar al ejecutarla.","No hay ninguna diferencia, son lo mismo."],1,"Además, las guías se ubican dentro de los templates."],
+// ---- B2 Presentación Calsoft
+["b2e4","¿Cuál es la diferencia principal entre las metodologías tradicionales y las ágiles?",["Ambas metodologías exigen que el cliente programe directamente el código fuente.","Las metodologías ágiles rechazan cualquier interacción con el cliente para no frenar la velocidad del desarrollo.","Las tradicionales definen y congelan los requisitos al inicio e interactúan mediante reuniones formales, mientras que las ágiles manejan requisitos dinámicos e integran al cliente como parte activa del equipo","Las tradicionales permiten cambios en cada sprint; las ágiles congelan los requisitos en la fase de análisis."],2],
+["b2e4","Dentro de los marcos ágiles e híbridos, ¿qué función cumple la metodología Kanban?",["Gestionar el trabajo continuo mediante la visualización de tareas en un tablero y la limitación del trabajo en curso (Work In Progress)","Obligar a realizar entregas únicamente cada seis meses.","Establecer una estructura rígida en cascada donde no se puede retroceder de fase.","Sustituir todas las pruebas funcionales por documentación escrita formal."],0],
+["b2e4","En el aseguramiento de la calidad, ¿cuáles son las 5 actividades fundamentales del proceso de medición sugerido por Roche?",["Formulación, Recolección, Análisis, Interpretación y Retroalimentación","Inicio, Planificación, Ejecución, Control y Cierre.","Prevención, Evaluación, Falla interna, Falla externa y Auditoría.","Requerimientos, Diseño, Codificación, Pruebas y Despliegue."],0],
+["b2e4","¿Cuál es la función principal de un histograma en el control de calidad?",["Identificar las posibles causas que originan un problema mediante categorías.","Organizar los problemas de mayor a menor frecuencia para identificar cuáles tienen mayor impacto.","Analizar la relación que existe entre dos variables mediante puntos en un plano cartesiano.","Representar gráficamente la frecuencia con la que se presentan los datos dentro de determinados intervalos, permitiendo observar su distribución."],3],
+["b2e4","En un Diagrama de Ishikawa (Espina de Pescado), ¿qué elemento se coloca en la cabeza del pescado?",["Las categorías utilizadas para clasificar las causas.","El problema o efecto que se desea analizar.","Las causas principales que contribuyen al problema.","Las posibles soluciones para corregir el problema."],1],
+["b2e4","En el Diagrama de Ishikawa, ¿cuáles son las seis categorías que conforman el método 6M?",["Método, Maquinaria, Mano de obra, Materiales, Medición y Mercado.","Método, Maquinaria, Mano de obra, Materiales, Mantenimiento y Medio ambiente.","Método, Medición, Mano de obra, Materiales, Medio ambiente y Motivación.","Método, Maquinaria, Mano de obra, Materiales, Medición y Medio ambiente."],3],
+["b2e4","En el Diagrama de Ishikawa, ¿cuál es el propósito de utilizar el método de las 6M?",["Definir los 6 perfiles de usuarios que interactúan con una base de datos relacional.","Medir la velocidad del sprint en puntos de historia durante 6 meses.","Estructurar y clasificar las causas principales de un problema en Método, Maquinaria, Mano de obra, Material, Medición y Medioambiente","Calcular el número de clases necesarias para graficar un histograma."],2],
+["b2e4","Bajo el modelo de calidad de la norma ISO/IEC 9126, ¿cuáles son los tres perfiles de evaluadores que deben considerarse en la evaluación del software?",["Administradores de red, electricistas y auditores externos.","Clientes, desarrolladores y gerentes","Analistas de hardware, ensambladores y proveedores de internet.","Diseñadores gráficos, creadores de contenido y mercadotécnicos."],1],
+["b2e4","¿Cuál de los siguientes ejemplos representa un Costo por Falla Interna en el desarrollo de software?",["El costo de reemplazar equipos de cómputo obsoletos.","El tiempo invertido por los programadores en corregir un bug encontrado por el equipo de control de calidad (QA) durante la fase de pruebas previa a la entrega.","La compra de licencias para un software de gestión de proyectos.","Las auditorías formales de certificación ISO 9000."],1],
+["b2e4","Bajo la norma ISO/IEC 9126, ¿cuáles son los tres perfiles de evaluadores que debe considerarse para evaluar la calidad del software?",["Diseñadores gráficos, traductores de idiomas y distribuidores comerciales.","Ensambladores de hardware, técnicos de red y electricistas.","Clientes, desarrolladores y gerentes de proyecto","Estudiantes de secundaria, docentes y rectores."],2],
+["b2e4","¿Qué representa la Complejidad Ciclomática desarrollada por Thomas McCabe?",["El costo financiero exacto de la licencia de un sistema operativo.","El número total de computadoras conectadas a una red local.","La cantidad de horas que un usuario tarda en aprender a utilizar la interfaz.","Una métrica cuantitativa del software que mide el número de caminos linealmente independientes a través del código fuente de un programa."],3],
+["b2e4","Una de las recomendaciones clave para reducir una complejidad ciclomática excesiva en una función o método de software es:",["Eliminar los comentarios y sangrías del archivo.","Modularizar el código descomponiendo funciones grandes en submódulos más pequeños y simplificar estructuras condicionales anidadas.","Incrementar el uso de instrucciones condicionales e iterativas anidadas.","Escribir todo el sistema en una sola función principal para evitar llamadas externas."],1],
+["b2e4","¿Por qué el Plan de Calidad de Software debe implementarse y considerarse desde las primeras fases del ciclo de vida?",["Para evitar que se realicen pruebas durante la fase de codificación.","Porque garantiza que nunca existan cambios en los requerimientos del cliente.","Porque el costo de corregir un defecto en fases de diseño o requerimientos es significativamente menor que repararlo cuando el software ya está en producción.","Porque los programadores no pueden empezar a trabajar si no existe un manual de usuario impreso."],2],
+["b2e4","¿Por qué las herramientas propuestas por Kaoru Ishikawa se denominan \"básicas\"?",["Porque no requieren conocimientos matemáticos complejos, son comprensibles visualmente de inmediato y pueden ser aplicadas por personal de cualquier nivel jerárquico.","Porque son obsoletas y ya no se utilizan en la industria actual.","Porque únicamente sirven para contar el número de empleados en una fábrica.","Porque están limitadas a proyectos de menos de dos semanas de duración."],0],
+["b2e4","Según Joseph Juran, ¿cuál es el principio operativo detrás del Diagrama de Pareto?",["La regla del 80-20: aproximadamente el 80% de los defectos son provocados por el 20% de las causas raíz (\"los pocos vitales\").","Que todas las tareas del proyecto deben ejecutarse siempre en bloques de 80 minutos.","Que el 80% del presupuesto debe gastarse en las primeras dos semanas de desarrollo.","Que el 100% de los problemas se solucionan contratando un 20% más de personal."],0],
+["b2e4","Para que un Diagrama de Dispersión sea representativo y permita evaluar adecuadamente la correlación entre dos variables, se recomienda:",["Utilizar únicamente 2 puntos de muestra en el gráfico.","Recolectar idealmente al menos 30 pares de datos cuantitativos (X, Y) y establecer escalas consistentes en los ejes.","Prohibir el uso de números decimales en ambos ejes.","Medir variables que no tengan ninguna relación lógica con el proceso."],1],
+["b2e4","¿En qué consiste la técnica de Estratificación de datos?",["En promediar todas las cifras sin importar de dónde provienen para simplificar el análisis.","En clasificar y segmentar los datos en grupos homogéneos (por módulo, entorno, turno o desarrollador) para aislar dónde se concentra la causa del problema.","En ordenar los archivos alfabéticamente en el disco duro.","En ocultar los errores al cliente para no retrasar el cronograma."],1]
+];
+
+const $ = id => document.getElementById(id);
+const LET = ["A","B","C","D"];
+const selected = new Set(SETS.map(s => s.id));
+let deck = [], i = 0, answered = false, results = [];
+
+const countOf = id => Q.filter(q => q[0] === id).length;
+
+function renderSets(){
+  $("sets").innerHTML = "";
+  SETS.forEach(s => {
+    const b = document.createElement("button");
+    b.className = "set"; b.type = "button";
+    b.setAttribute("aria-pressed", selected.has(s.id));
+    b.innerHTML = '<span class="box">' + (selected.has(s.id) ? "✓" : "") + '</span><span style="min-width:0"><b></b><small></small></span>';
+    b.querySelector("b").textContent = s.name;
+    b.querySelector("small").textContent = s.sub + " · " + countOf(s.id) + " preguntas";
+    if (s.inferred){
+      const t = document.createElement("span"); t.className = "tag";
+      t.textContent = "Clave deducida";
+      t.title = "El PDF original no traía las respuestas; la clave se dedujo del temario.";
+      b.querySelector("span:last-child").appendChild(t);
+    }
+    b.onclick = () => { selected.has(s.id) ? selected.delete(s.id) : selected.add(s.id); renderSets(); };
+    $("sets").appendChild(b);
+  });
+  const n = Q.filter(q => selected.has(q[0])).length;
+  $("count").textContent = n + " preguntas seleccionadas";
+  $("start").disabled = n === 0;
+}
+
+function shuffle(a){ for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];} return a; }
+function show(id){ ["home","quiz","done"].forEach(x => $(x).hidden = x !== id); window.scrollTo(0,0); }
+
+function begin(list){
+  deck = list.slice(); if ($("shuffle").checked) shuffle(deck); else { const ix = id => SETS.findIndex(x => x.id === id); deck.sort((a,b) => ix(a[0]) - ix(b[0])); }
+  i = 0; results = []; show("quiz"); renderQ();
+}
+
+function renderQ(){
+  const q = deck[i]; answered = false;
+  const s = SETS.find(x => x.id === q[0]);
+  $("pos").textContent = "Pregunta " + (i+1) + " de " + deck.length;
+  const ok = results.filter(r => r.ok).length;
+  $("live").textContent = ok + " correctas";
+  $("pbar").style.width = (i/deck.length*100) + "%";
+  $("qsrc").textContent = s.name.toUpperCase();
+  $("qtext").textContent = q[1];
+  $("fb").hidden = true; $("next").hidden = true;
+  $("next").textContent = i === deck.length-1 ? "Ver resultado" : "Siguiente";
+  const ul = $("opts"); ul.innerHTML = "";
+  q[2].forEach((t, k) => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.className = "opt"; b.type = "button";
+    b.innerHTML = '<span class="l"></span><span></span>';
+    b.firstChild.textContent = LET[k]; b.lastChild.textContent = t;
+    b.onclick = () => pick(k);
+    li.appendChild(b); ul.appendChild(li);
+  });
+}
+
+function pick(k){
+  if (answered) return; answered = true;
+  const q = deck[i], right = q[3], good = k === right;
+  results.push({q, k, ok: good});
+  [...$("opts").querySelectorAll(".opt")].forEach((b, n) => {
+    b.disabled = true;
+    if (n === right) b.classList.add("ok");
+    else if (n === k) b.classList.add("bad");
+  });
+  const fb = $("fb"); fb.hidden = false;
+  fb.innerHTML = "<strong></strong><span></span>";
+  fb.querySelector("strong").textContent = good ? "Correcto" : "Incorrecto. La respuesta es la " + LET[right] + ".";
+  fb.querySelector("span").textContent = q[4] || "";
+  $("live").textContent = results.filter(r => r.ok).length + " correctas";
+  $("next").hidden = false; $("next").focus();
+}
+
+$("next").onclick = () => { if (i < deck.length-1){ i++; renderQ(); window.scrollTo(0,0);} else finish(); };
+
+function finish(){
+  show("done");
+  const ok = results.filter(r => r.ok).length, n = results.length, p = Math.round(ok/n*100);
+  $("pct").textContent = p + "%";
+  $("raw").textContent = ok + " de " + n + " correctas";
+  $("verdict").textContent = p >= 90 ? "Excelente" : p >= 70 ? "Vas bien" : p >= 50 ? "Aún te falta repasar" : "Necesitas repasar más";
+  const br = $("break"); br.innerHTML = "";
+  SETS.forEach(s => {
+    const r = results.filter(x => x.q[0] === s.id); if (!r.length) return;
+    const a = r.filter(x => x.ok).length;
+    const d = document.createElement("div"); d.className = "br";
+    d.innerHTML = "<span></span><span></span><i><b></b></i>";
+    d.children[0].textContent = s.name; d.children[1].textContent = a + "/" + r.length;
+    d.querySelector("b").style.width = (a/r.length*100) + "%";
+    br.appendChild(d);
+  });
+  const wrong = results.filter(r => !r.ok);
+  $("retry").hidden = wrong.length === 0;
+  $("retry").onclick = () => begin(wrong.map(r => r.q));
+  const m = $("miss"); m.innerHTML = "";
+  if (wrong.length){
+    const h = document.createElement("h2"); h.textContent = "Para repasar (" + wrong.length + ")"; m.appendChild(h);
+    wrong.forEach(r => {
+      const el = document.createElement("article");
+      el.innerHTML = '<div class="src"></div><p><b></b></p><p class="yours"></p><p class="right"></p><p class="why"></p>';
+      el.querySelector(".src").textContent = SETS.find(x => x.id === r.q[0]).name.toUpperCase();
+      el.querySelector("b").textContent = r.q[1];
+      el.querySelector(".yours").textContent = "Tu respuesta: " + r.q[2][r.k];
+      el.querySelector(".right").textContent = "Correcta: " + r.q[2][r.q[3]];
+      el.querySelector(".why").textContent = r.q[4] || "";
+      if (!r.q[4]) el.querySelector(".why").remove();
+      m.appendChild(el);
+    });
+  }
+}
+
+$("all").onclick = () => { SETS.forEach(s => selected.add(s.id)); renderSets(); };
+$("none").onclick = () => { selected.clear(); renderSets(); };
+$("start").onclick = () => begin(Q.filter(q => selected.has(q[0])));
+$("quit").onclick = () => { show("home"); renderSets(); };
+$("again").onclick = () => { show("home"); renderSets(); };
+renderSets();
+</script>
+
+</body></html>

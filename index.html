@@ -81,7 +81,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <section id="home">
     <p class="eyebrow">FIME UANL · Calidad en el Software</p>
     <h1>Práctica para el examen</h1>
-    <p class="lead">87 preguntas de los 6 cuestionarios de las brigadas 1 y 2. Elige qué cuestionarios quieres repasar, contesta y ve al instante si acertaste.</p>
+    <p class="lead">102 preguntas de los 7 cuestionarios de las brigadas 1 y 2. Elige qué cuestionarios quieres repasar, contesta y ve al instante si acertaste.</p>
     <div class="sets" id="sets"></div>
     <div class="bar">
       <label class="check"><input type="checkbox" id="shuffle" checked> Orden aleatorio</label>
@@ -129,7 +129,8 @@ const SETS = [
  {id:"b1e3",name:"SQA, fiabilidad y auditorías",sub:"Brigada 1 · Equipo 3"},
  {id:"b2e1",name:"Características ISO/IEC 9126",sub:"Brigada 2 · Equipo 1"},
  {id:"b2e2",name:"Ciclo de vida del software (SDLC)",sub:"Brigada 2 · Equipo 2",inferred:true},
- {id:"b2e3",name:"Pruebas y herramientas de SQA",sub:"Brigada 2 · Equipo 3"}
+ {id:"b2e3",name:"Pruebas y herramientas de SQA",sub:"Brigada 2 · Equipo 3"},
+ {id:"b2e5",name:"SQA, auditorías y tipos de prueba",sub:"Brigada 2 · Equipo 4",inferred:true}
 ];
 // [set, pregunta, [opciones], índice correcto, explicación opcional]
 const Q = [
@@ -225,7 +226,23 @@ const Q = [
 ["b2e4","¿Por qué las herramientas propuestas por Kaoru Ishikawa se denominan \"básicas\"?",["Porque no requieren conocimientos matemáticos complejos, son comprensibles visualmente de inmediato y pueden ser aplicadas por personal de cualquier nivel jerárquico.","Porque son obsoletas y ya no se utilizan en la industria actual.","Porque únicamente sirven para contar el número de empleados en una fábrica.","Porque están limitadas a proyectos de menos de dos semanas de duración."],0],
 ["b2e4","Según Joseph Juran, ¿cuál es el principio operativo detrás del Diagrama de Pareto?",["La regla del 80-20: aproximadamente el 80% de los defectos son provocados por el 20% de las causas raíz (\"los pocos vitales\").","Que todas las tareas del proyecto deben ejecutarse siempre en bloques de 80 minutos.","Que el 80% del presupuesto debe gastarse en las primeras dos semanas de desarrollo.","Que el 100% de los problemas se solucionan contratando un 20% más de personal."],0],
 ["b2e4","Para que un Diagrama de Dispersión sea representativo y permita evaluar adecuadamente la correlación entre dos variables, se recomienda:",["Utilizar únicamente 2 puntos de muestra en el gráfico.","Recolectar idealmente al menos 30 pares de datos cuantitativos (X, Y) y establecer escalas consistentes en los ejes.","Prohibir el uso de números decimales en ambos ejes.","Medir variables que no tengan ninguna relación lógica con el proceso."],1],
-["b2e4","¿En qué consiste la técnica de Estratificación de datos?",["En promediar todas las cifras sin importar de dónde provienen para simplificar el análisis.","En clasificar y segmentar los datos en grupos homogéneos (por módulo, entorno, turno o desarrollador) para aislar dónde se concentra la causa del problema.","En ordenar los archivos alfabéticamente en el disco duro.","En ocultar los errores al cliente para no retrasar el cronograma."],1]
+["b2e4","¿En qué consiste la técnica de Estratificación de datos?",["En promediar todas las cifras sin importar de dónde provienen para simplificar el análisis.","En clasificar y segmentar los datos en grupos homogéneos (por módulo, entorno, turno o desarrollador) para aislar dónde se concentra la causa del problema.","En ordenar los archivos alfabéticamente en el disco duro.","En ocultar los errores al cliente para no retrasar el cronograma."],1],
+// ---- B2 E4
+["b2e5","¿Qué es el Aseguramiento de la Calidad del Software (SQA)?",["Un método dedicado únicamente a corregir errores de programación.", "Un conjunto de actividades sistemáticas para asegurar la conformidad con requisitos, estándares y procedimientos.", "Una herramienta para diseñar exclusivamente interfaces gráficas.", "Una etapa que comienza después de entregar el software."],1],
+["b2e5","¿Cuál es el propósito principal de SQA según la presentación?",["Sustituir las actividades de programación del equipo.", "Reducir la documentación de los productos desarrollados.", "Proporcionar a la administración visibilidad del proceso y de los productos construidos.", "Evitar que la dirección intervenga en los problemas de calidad."],2],
+["b2e5","¿Quiénes comparten la responsabilidad de la calidad del software?",["Ingenieros, gestores de proyecto, clientes, comerciales y el grupo de SQA.", "Únicamente los integrantes del grupo de SQA.", "Solo los programadores y los administradores de bases de datos.", "Exclusivamente los usuarios después de la implementación."],0],
+["b2e5","¿En qué fase se unen los componentes y se verifica el funcionamiento del sistema mediante pruebas?",["Planificación.", "Análisis.", "Implementación.", "Integración y pruebas."],3],
+["b2e5","¿Para qué se han utilizado principalmente los lenguajes de cuarta generación (4GL), según la presentación?",["Asignar errores a los responsables del mantenimiento.", "Generar código de interfaces gráficas de usuario (GUI).", "Simular ataques para detectar brechas de seguridad.", "Capacitar a los usuarios durante la instalación."],1],
+["b2e5","¿Qué permite la especificación exacta en los métodos de desarrollo avanzado?",["Reemplazar los requisitos por opiniones del equipo.", "Omitir la verificación lógica del sistema.", "Eliminar ambigüedades en los requisitos críticos del sistema informático.", "Limitar el desarrollo a cambios visuales."],2],
+["b2e5","¿Qué caracteriza a la reingeniería de procesos?",["La revisión fundamental y el cambio radical del diseño mediante la reinvención total del proceso.", "La corrección gradual de pequeños detalles sin revisar el proceso.", "La ejecución repetitiva de pruebas de interfaz.", "La comparación de resultados entre dos aplicaciones."],0],
+["b2e5","¿Qué verifican las auditorías PPQA?",["Que todos los usuarios tengan experiencia técnica.", "Que el software se publique sin revisar sus entregables.", "Que el equipo elimine los procedimientos establecidos.", "Que el proceso y los productos de trabajo se ajusten al plan acordado."],3],
+["b2e5","Según la presentación, ¿para qué se introducen datos erróneos en las pruebas de validación?",["Para medir únicamente la velocidad de la conexión.", "Para comprobar que la aplicación detecte fallos y responda de forma segura sin colapsar.", "Para sustituir los requisitos funcionales del sistema.", "Para registrar automáticamente a nuevos usuarios."],1],
+["b2e5","¿Cómo se realiza la comparación de datos descrita en la presentación?",["Comparando interfaces sin ejecutar las aplicaciones.", "Usando parámetros distintos para obtener resultados diferentes.", "Contrastando los resultados con otra aplicación mediante los mismos parámetros.", "Revisando únicamente los comentarios del código fuente."],2],
+["b2e5","¿Cuál es el objetivo de una prueba de esfuerzo (stress testing)?",["Evaluar la estabilidad del software bajo niveles extremos de carga.", "Comprobar exclusivamente la ortografía de la interfaz.", "Definir las responsabilidades de los integrantes del proyecto.", "Elaborar los formularios de documentación."],0],
+["b2e5","¿Por qué las pruebas de uso incluyen usuarios no familiarizados con el software?",["Porque sustituyen las auditorías de procesos.", "Porque garantizan que no se necesiten cambios en la interfaz.", "Porque permiten omitir la retroalimentación de los usuarios.", "Porque ayudan a detectar dificultades reales de interacción desde una perspectiva fresca."],3],
+["b2e5","¿Qué revisan las herramientas de análisis estático?",["La interacción de miles de usuarios simultáneos.", "El código fuente de la aplicación, es decir, las instrucciones que componen el programa.", "La capacitación de los usuarios finales.", "El costo de la migración de datos."],1],
+["b2e5","¿Para qué sirven las herramientas de gestión de defectos y trazabilidad?",["Para generar exclusivamente interfaces gráficas.", "Para reemplazar las pruebas de seguridad.", "Para registrar, rastrear y asignar errores hasta su resolución.", "Para instalar el sistema en el entorno de producción."],2],
+["b2e5","¿Qué es un checklist según la presentación?",["Un cuestionario que apoya una tarea particular, como revisar atributos de calidad de un entregable.", "Un modelo matemático para generar código verificable.", "Un programa que simula miles de usuarios simultáneos.", "Una técnica para rediseñar radicalmente un proceso."],0]
 ];
 
 const $ = id => document.getElementById(id);
